@@ -19,7 +19,7 @@ jobs:
       - name: Build Debug APK
         run: |
           chmod +x gradlew
-          ./gradlew :doom:assembleDebug
+          ./gradlew :doom:assembleDebug -Dorg.gradle.java.home="$JAVA_HOME" --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
