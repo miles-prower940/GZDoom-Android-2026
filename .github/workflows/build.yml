@@ -18,7 +18,7 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          sed -i '/org.gradle.java.home/d' gradle.properties
+          find . -name "gradle.properties" -exec sed -i '/java\.home/d' {} +
           chmod +x gradlew
           ./gradlew :doom:assembleDebug --no-daemon
 
